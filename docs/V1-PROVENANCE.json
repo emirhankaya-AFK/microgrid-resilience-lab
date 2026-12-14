@@ -1,0 +1,63 @@
+{
+  "stage": 1,
+  "status": "original V1 import; V2 awaiting owner approval",
+  "source": "locally generated V1 prototype",
+  "original_results_sha256": "261aa5021a298959877af47a001f8239f79386cdd007dcaae1719095ec7860e4",
+  "original_results_git_blob": "6f90cb01bf35b591662ea508c7f51ba46a730a34",
+  "scenarios": 7,
+  "attempts": 14,
+  "original_tests": 11,
+  "contract_git_blob": "9d7669cc4b424d78fe422a09ed202ca7f53bbb06",
+  "plan_git_blob": "7217d20fae51ac4f2e73a66eb70051d5e4ea34c6",
+  "original_files": [
+    {
+      "path": "microgrid.py",
+      "sha": "0a45a722b687216768f72fd405688c70f1c83e9a"
+    },
+    {
+      "path": "experiment.py",
+      "sha": "95da703d6d383445e757ac5469123bb2a67d2d1e"
+    },
+    {
+      "path": "tests/test_microgrid.py",
+      "sha": "15f4561de179cdccb9ac74bfab20f498926ebb20"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha": "b3b6c4e04e183b41b354c4dd02c6a9ceb969455c"
+    },
+    {
+      "path": "requirements.txt",
+      "sha": "871c966c09f89af68c058514f0f7ecce9f1578d3"
+    },
+    {
+      "path": ".gitignore",
+      "sha": "bc4f72a7e6bcb73eab966923cd73fc786cee529f"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "1e52dbf6074eb7217f45fcdbef768e6ce4cc093e"
+    },
+    {
+      "path": "README.md",
+      "sha": "1a66901b232a13d0703d9f064e9d0039f6c713e1"
+    },
+    {
+      "path": "index.html",
+      "sha": "9a215aff0524d42ab36824b4d643c9cd73c0d9bc"
+    },
+    {
+      "path": "style.css",
+      "sha": "c86a1947f6eca040d22caa922189a7d824e1e6f4"
+    },
+    {
+      "path": "viewer.js",
+      "sha": "e9e1994fe7ad3f3755738b0c99e71fed608593f7"
+    },
+    {
+      "path": "results.json",
+      "sha": "6f90cb01bf35b591662ea508c7f51ba46a730a34"
+    }
+  ],
+  "note": "The original results and source are preserved by this commit. CI regenerates results as an artifact; no V2 work before approval."
+}

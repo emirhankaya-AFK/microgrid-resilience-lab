@@ -1,0 +1,14 @@
+# Microgrid Resilience Lab — proposed 10-stage plan
+
+1. **Baseline preservation**: upload V1, preserve original output separately, validate 11 original tests and 14 runs on GitHub Actions. Commit contract before V2 implementation. Stop for owner approval.
+2. **Dispatch verification and fair baseline**: strengthen independent scalar verifier, exhaustive small-case oracle, causal solar-first/reserve-aware rule baseline, matched inputs and explicitly matched or qualified terminal SOC for cost. Preserve negative results.
+3. **Measured data pipeline**: Open Power System Data Household Data release 2020-04-15 (https://data.open-power-system-data.org/household_data/2020-04-15/), measured cumulative PV/load in southern Germany. Check license, actual column coverage, timestamp and missingness before selecting fixed chronological split; hash exact files, use >=30 complete held-out days. No synthetic replacement. Critical share, tariff and outages remain assumed. Freeze selection before running evaluation.
+4. **Causal rolling-horizon MPC**: use persistence/seasonal forecasts and current SOC, compare against causal rule baseline; perfect foresight is an oracle, not a deployable controller. Test no-lookahead and terminal energy treatment.
+5. **Electrical network validation**: balanced radial three-bus AC load flow with voltage/thermal checks against an independent open-source solver (e.g. pandapower); report infeasible/nonconverged schedules. Separate from dispatch; no hardware/safety claims.
+6. **Resilience and sizing**: stress/outage scenarios, forecast errors, reserve, capacity/initial SOC, degradation proxy, all failure diagnostics. Independently check energy and network constraints.
+7. **Scientific evaluation**: preregister independent hypothesis on main before execution, paired real-input and synthetic results, bootstrap intervals, runtime and raw outputs, repeat deterministic experiments without ignoring statuses.
+8. **Interactive dashboard**: local rule-based custom simulation, computed MILP/MPC replay labeled, input validation, scenario comparison, data export/import, mobile/keyboard browser tests.
+9. **Academic report and packaging**: inspected source ledger, equations, generated graphs, reproducible experiments, exact dependency locks, security review, interview demo, all original and new tests rerun.
+10. **Public deployment and audit**: free GitHub Pages, final build/asset integrity and live Chromium tests; score all 100 gates individually. Do not claim 100/100 if any gate lacks evidence.
+
+Stages run on separate branches; merge after stage acceptance, preserving evidence. No feature development before approval. Budget: 0 TL; no hardware, paid API, cloud server or paid CI. If required dependency or data is unavailable, report the blocker rather than weakening a gate. Proposed source was checked at documentation level only; data files and licensing remain to be validated in stage 3.
