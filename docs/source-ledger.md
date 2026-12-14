@@ -1,0 +1,9 @@
+# Inspected sources and attribution
+
+1. Open Power System Data (2020), Household Data, release 2020-04-15. https://data.open-power-system-data.org/household_data/2020-04-15/ — inspected package description, provider/license, metadata and processing notebook; see [data conversion and attribution](data-source.md). CC BY 4.0; CoSSMic, ISC Konstanz, Adrian Minde. Derived PV and load inputs retain attribution.
+2. SciPy, official MILP API https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html — inspected linear constraints, variable integrality, time limits and optimality interface. Documentation current at inspection; executed version locked to 1.17.0.
+3. Mayne, Rawlings, Rao, Scokaert (2000), Constrained model predictive control: Stability and optimality, Automatica 36, 789–814. https://doi.org/10.1016/S0005-1098(99)00214-9 — publisher abstract inspected: finite horizon, initial state and first applied action. No theorem of stability is claimed for this project.
+4. pandapower, official balanced AC power flow https://pandapower.readthedocs.io/en/stable/powerflow/ac.html — inspected solver descriptions, Newton–Raphson and backward/forward sweep. Reference run uses 3.5.6.
+5. Hyndman and Athanasopoulos, Forecasting: Principles and Practice, chapter 5 https://otexts.com/fpp3/toolbox.html — inspected naive forecast and accuracy sections. Persistence uses last observation; our hourly training mean is not seasonal naive.
+
+Code MIT; SciPy and NumPy BSD-style, pandapower BSD-style, Playwright Apache-2.0; no bundled third-party executables. Exact installed Python distribution license metadata is retained by the packaging workflow. Browser binaries are downloaded through Playwright. GitHub runner OS is managed, not an immutable system image. No external images or proprietary dataset are redistributed. The nine dashboard scenarios include attributed derived household inputs and project-generated simulation outputs.
