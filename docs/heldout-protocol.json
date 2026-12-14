@@ -1,0 +1,40 @@
+{
+  "study_id": "microgrid-v2-heldout-2026-12-14",
+  "data_manifest": "docs/evidence/data-manifest.json",
+  "source_sha256": "15956440b27465686eae2abf5895cbc3dab80f934a891bcb2f4f944428e97d60",
+  "selection": "first 40 chronological complete held-out UTC days, in order, without exclusions or tuning",
+  "sample_size_days": 40,
+  "conditions": [
+    "normal",
+    "unannounced_outage"
+  ],
+  "outage_rule": "start hour 16+(zero-based day index modulo 3), duration 6 hours, grid limit zero; no future outage revealed to causal MPC",
+  "battery": {
+    "capacity": 4,
+    "reserve": 0.4,
+    "initial": 2,
+    "max_kw": 2,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "wear_cost": 0.02
+  },
+  "critical_fraction": 0.4,
+  "tariff": "0.10 hours 0–5, 0.35 hours 17–22, otherwise 0.20 arbitrary units",
+  "grid_limit_kw": 10,
+  "forecast": "Persistence MPC horizon 6; choice made from stage-4 validation MAE (persistence lower than seasonal for both series). Training-only seasonal and persistence MAE both reported on held-out data; no refit.",
+  "policies": [
+    "causal_rule",
+    "causal_mpc",
+    "perfect_foresight_milp"
+  ],
+  "execution_order": "alternate causal controller order by case index; oracle last",
+  "hypothesis": "On the 40 new unannounced-outage pairs, causal MPC reduces mean critical energy not served versus causal rule by at least 0.10 kWh/day.",
+  "primary": "rule minus MPC critical ENS, paired mean, all 40 outage pairs; for failed dispatch score its entire critical demand as a conservative service-failure penalty (not a simulated trace), report raw failures separately; no exclusion.",
+  "effect_threshold_kwh": 0.1,
+  "bootstrap_resamples": 1000,
+  "bootstrap_seed": 61704,
+  "decision": "Support iff mean paired improvement >=0.10 kWh/day and lower bound of 95% paired percentile bootstrap >0. Otherwise report not supported.",
+  "secondary": "All 240 attempts retained; verified complete-case ENS and cost differences (cost only equal terminal SOC <=5e-6 kWh), failure counts, p50/p95 runtime, network diagnostics, forecast MAE, service and throughput metrics; no claims from unequal information oracle.",
+  "reproduction": "Two independent executions of fixed inputs compare every non-timing field, including failure and timeout statuses; mismatch is retained, not normalized away. No rerun to select an outcome.",
+  "pre_execution": true
+}
