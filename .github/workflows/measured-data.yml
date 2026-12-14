@@ -1,0 +1,26 @@
+name: Measured data intake
+on:
+  push:
+    branches: [v2-stage-3-data]
+    paths: [data_pipeline.py, tests/test_data_pipeline.py, .github/workflows/measured-data.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python data_pipeline.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: measured-input-data
+          path: |
+            data-manifest.json
+            measured-days.json
