@@ -29,21 +29,35 @@ def windows(raw,prefix):
     fields=[prefix+"_"+k for k in ("grid_import","grid_export","pv")]
     reader=csv.DictReader(io.StringIO(raw.decode("utf-8-sig")))
     if not set(["utc_timestamp","interpolated",*fields])<=set(reader.fieldnames or []):raise ValueError("Missing required columns")
-    days=defaultdict(dict);bad=defaultdict(set);counts=Counter();prev=None
+    days=defaultdict(dict);bad=defaultdict(set);counts=Counter();prev=None;prev_values=None;prev_marked=False
+    # Provider's processing notebook resamples cumulative values with .last().
+    # Difference consecutive endpoints; reject either marked endpoint.
+    number=int(re.search(r"(\d+)$",prefix).group(1))
+    aliases=[prefix.lower(),f"residential_{number:03d}",f"residential{number}"]
     for r in reader:
         t=parse_timestamp(r["utc_timestamp"]);date=t.date().isoformat()
         if prev is not None and t<=prev:raise ValueError("Duplicate or nonmonotonic timestamp")
-        prev=t
-        if any(f.lower() in (r["interpolated"] or "").lower() for f in fields):
-            bad[date].add("provider_interpolated");continue
+        marker=(r["interpolated"] or "").lower()
+        marked=any(alias in marker for alias in aliases)
         try:
             vals=[float(r[k]) for k in fields]
             if not all(math.isfinite(v) and v>=0 for v in vals):raise ValueError()
-            imp,exp,pv=vals;load=imp+pv-exp
-            if load<0:raise ValueError()
         except (ValueError,TypeError):
-            bad[date].add("missing_or_invalid");continue
-        days[date][t.hour]={"timestamp":t.isoformat(),"import_kwh":imp,"export_kwh":exp,"solar_kw":pv,"load_kw":load}
+            vals=None
+        if prev is None or t-prev!=dt.timedelta(hours=1):
+            bad[date].add("missing_previous_endpoint")
+        elif marked or prev_marked:
+            bad[date].add("provider_interpolated")
+        elif vals is None or prev_values is None:
+            bad[date].add("missing_or_invalid")
+        else:
+            try:
+                imp,exp,pv=[cumulative_interval(x,y) for x,y in zip(prev_values,vals)]
+                load=imp+pv-exp
+                if load<-1e-9:raise ValueError()
+                days[date][t.hour]={"timestamp":t.isoformat(),"import_kwh":imp,"export_kwh":exp,"solar_kw":pv,"load_kw":max(0.,load)}
+            except ValueError:bad[date].add("reset_or_negative_load")
+        prev=t;prev_values=vals;prev_marked=marked
     complete=[]
     for date in sorted(set(days)|set(bad)):
         if len(days[date])!=24:bad[date].add("incomplete_day")
