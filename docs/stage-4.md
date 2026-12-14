@@ -1,0 +1,7 @@
+# Stage 4 — causal rolling horizon
+
+A six-interval MPC repeatedly solves the original lexicographic MILP with the current measured load, PV, grid limit and SOC, plus forecasts. It executes only the first interval and carries actual SOC, applying the same efficiency equation and 5e-6 tolerance. It never receives future actual load/PV. A published tariff schedule is known; only explicitly announced grid outage schedules are known in advance. Otherwise future grid availability is persisted from the current observation. The optional forecast error parameter perturbs future estimates, never the current observation. No actual electrical actuation is implied.
+
+Seasonal forecasts use hourly mean load and PV from the 235 training days only, with fixed 40% critical fraction. Persistence uses the most recent observation. Validation MAE is one-hour-ahead, on 94 validation days (hours 1–23). The first two validation days receive matched simulated outages and all three policies with the same 4 kWh battery (0.4 reserve, 2 initial, 2 kW limit). No held-out controller evaluation or parameter selection is performed in this stage. Perfect-foresight MILP remains an informational reference; cost is not directly comparable if terminal SOC differs.
+
+Acceptance: 12 prefix perturbations, an unexpected-outage test, announced schedule distinction, scalar recurrence and limits, fixed training/forecast fixtures, and complete independently checked 24/48/168 interval synthetic MPC traces. All V1 and stage-2 tests retained. Run `python data_pipeline.py && python stage4.py`.
