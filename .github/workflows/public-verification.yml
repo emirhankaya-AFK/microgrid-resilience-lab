@@ -1,0 +1,59 @@
+name: Public Pages verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/public-verification.yml, index.html, style.css, viewer.mjs, browser_model.mjs, dashboard.json]
+permissions:
+  contents: read
+  pages: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      MICROGRID_TEST_URL: https://emirhankaya-afk.github.io/microgrid-resilience-lab/
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+      - name: Confirm exact accepted Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/emirhankaya-AFK/microgrid-resilience-lab/commits/main --jq .sha > expected-main.txt
+          test "$(git rev-parse HEAD)" = "$(cat expected-main.txt)"
+          for i in $(seq 1 36); do
+            gh api repos/emirhankaya-AFK/microgrid-resilience-lab/pages/builds/latest > pages-build.json
+            if python -c 'import json; p=json.load(open("pages-build.json")); assert p["status"]=="built" and p["commit"]==open("expected-main.txt").read().strip()' 2>/dev/null; then break; fi
+            sleep 5
+          done
+          python -c 'import json; p=json.load(open("pages-build.json")); assert p["status"]=="built" and p["commit"]==open("expected-main.txt").read().strip(); print("PAGES_BUILD_REVISION=PASS",p["commit"])'
+          python verify_release.py
+      - run: python -m pip install --no-deps -r requirements-lock.txt && python -m pip check && python verify_dependencies.py
+      - run: python data_pipeline.py && python dashboard_data.py && git diff --exit-code -- dashboard.json
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              assert b.version=="143.0.7499.4",b.version
+              b.close()
+          PY
+          python browser_test.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: actual-public-verification
+          path: |
+            expected-main.txt
+            pages-build.json
+            release-evidence.json
+            microgrid-interface.png
+            microgrid-annotated.svg
+          retention-days: 30
