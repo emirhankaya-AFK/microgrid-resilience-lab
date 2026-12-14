@@ -1,0 +1,40 @@
+name: Preregistered measured-input study
+on:
+  push:
+    branches: [main, v2-stage-7-study]
+    paths: [heldout_study.py, reproduce.py, tests/test_heldout.py, .github/workflows/heldout.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: |
+          git merge-base --is-ancestor 427dd0f23d12fc57900395f69620f6ca6c6e108c origin/main
+          git diff --exit-code 427dd0f23d12fc57900395f69620f6ca6c6e108c -- docs/heldout-protocol.json
+          python -m pip install -r requirements.txt
+      - run: python data_pipeline.py
+      - run: python heldout_study.py
+      - name: Independent second execution
+        run: |
+          mv heldout-results.json heldout-first.json
+          python heldout_study.py
+          python reproduce.py heldout-first.json heldout-results.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: heldout-raw-evidence
+          path: |
+            heldout-first.json
+            heldout-results.json
+            data-manifest.json
+          retention-days: 30
