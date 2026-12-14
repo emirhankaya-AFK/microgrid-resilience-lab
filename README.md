@@ -43,6 +43,6 @@ python figures.py
 python -m http.server 8000
 ```
 
-Open http://localhost:8000. Nine replay scenarios; browser computes only the causal rule on custom inputs. AC and MPC/MILP replays are precomputed. Cost requires equal terminal SOC or qualification. See [model equations and limits](docs/academic-report.md), [baseline method](docs/stage-2.md), [network assumptions](docs/stage-5.md), [stress catalog](docs/stage-6.md) and [dashboard](docs/stage-8.md). Public deployment not yet verified.
+Open http://localhost:8000. Nine replay scenarios; browser computes only the causal rule on custom inputs. AC and MPC/MILP replays are precomputed. Cost requires equal terminal SOC or qualification. See [model equations and limits](docs/academic-report.md), [baseline method](docs/stage-2.md), [network assumptions](docs/stage-5.md), [stress catalog](docs/stage-6.md) and [dashboard](docs/stage-8.md). [Live interactive demo](https://emirhankaya-afk.github.io/microgrid-resilience-lab/) · [Public verification runs](https://github.com/emirhankaya-AFK/microgrid-resilience-lab/actions/workflows/public-verification.yml) · [Release acceptance](docs/release-stage-10.md).
 
 Code MIT, measured inputs CC BY 4.0. No paid services. No inverter/protection or electrical safety claim.

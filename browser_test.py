@@ -41,6 +41,26 @@ class BrowserTests(unittest.TestCase):
             self.assertEqual(json.loads(self.page.locator('[data-series="SOC"]').get_attribute("data-values")),a["report"]["dispatch"]["soc"])
             expect(self.page.locator("#intervals tr")).to_have_count(24)
         expect(self.page.locator("#network")).to_contain_text("separate modeled AC checks")
+    def test_raw_intervals_and_comparison(self):
+        source=json.loads((ROOT/"dashboard.json").read_text())["scenarios"][1]
+        self.page.locator("#scenario").select_option("1")
+        p=source["profile"]
+        rows=self.page.locator("#comparison tr").all()
+        self.assertEqual(len(rows),3)
+        for row,(policy,a) in zip(rows,source["reports"].items()):
+            t=row.locator("td").all_text_contents()
+            self.assertEqual(t[1],a["status"])
+            for got,v in zip(t[2:6],[a["metrics"]["critical_unserved_kwh"],a["metrics"]["flexible_unserved_kwh"],a["report"]["operating_cost"],a["metrics"]["terminal_soc_kwh"]]):
+                self.assertAlmostEqual(float(got),v,delta=.000501)
+            self.page.locator("#policy").select_option(policy)
+            d=a["report"]["dispatch"];dt=a["report"]["dt_hours"]
+            raw=self.page.locator("#intervals tr").all()
+            self.assertEqual(len(raw),len(d["soc"]))
+            for i,tr in enumerate(raw):
+                values=[i*dt,p["critical"][i]+p["flexible"][i],p["solar"][i],p["grid_limit"][i],d["grid"][i],d["charge"][i],d["discharge"][i],d["soc"][i],d["shed_critical"][i],d["shed_flexible"][i]]
+                cells=tr.locator("td").all_text_contents()
+                for got,v in zip(cells[:10],values):self.assertAlmostEqual(float(got),v,delta=.000501)
+                self.assertEqual(cells[10],a["network"][i]["status"])
     def test_python_rule_parity(self):
         fixtures=json.loads((ROOT/"browser-fixtures.json").read_text())
         self.assertEqual(len(fixtures),12)

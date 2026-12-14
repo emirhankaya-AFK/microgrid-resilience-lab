@@ -31,3 +31,9 @@ Threats: single selected household/geography and only 40 days; reconstructed loa
 ## Locked verification and evidence
 
 [Full locked reproduction run](https://github.com/emirhankaya-AFK/microgrid-resilience-lab/actions/runs/49327815468) passed 45 unit tests and eight browser tests. The independent repeat matched all non-timing fields. All 24 storage-sizing policy outcomes, including final energy and nondominance flags, are preserved in [sizing-tradeoffs.json](evidence/sizing-tradeoffs.json). These are descriptive comparisons, not equal-terminal economic claims. [Actual annotated screenshot](evidence/microgrid-annotated.svg). The original benchmark timing is retained separately from later locked runs.
+
+## Storage sizing visualization
+
+![Sizing tradeoffs](evidence/sizing.svg)
+
+The 24 recorded controller outcomes are plotted by capacity and critical ENS, with marker radius representing observed operating cost and a border identifying nondominated outcomes within each initial-SOC group. Cost is descriptive when terminal SOC differs. The reproducible script reads the versioned sizing evidence generated from the full synthetic stress run. [Live demonstration](https://emirhankaya-afk.github.io/microgrid-resilience-lab/).
