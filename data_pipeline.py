@@ -81,6 +81,8 @@ def inspect():
         coverage[prefix]={"complete_days":len(d),"first":d[0]["date"] if d else None,"last":d[-1]["date"] if d else None,"exclusions":e}
     chosen=max(CANDIDATES,key=lambda x:len(series[x]));parts=split(series[chosen])
     manifest={"source":CSV_URL,"metadata":META_URL,"license":"CC-BY-4.0","sha256":sha(raw),"metadata_sha256":sha(meta_raw),"bytes":len(raw),"coverage":coverage,"chosen":chosen,"selection":"largest number of complete non-interpolated days among residential3/4/6; ties in stated order; 50/20/30 chronological split","splits":{k:{"days":len(v),"first":v[0]["date"],"last":v[-1]["date"]} for k,v in parts.items()}}
+    frozen=Path("docs/evidence/data-manifest.json")
+    if frozen.exists() and json.loads(frozen.read_text())!=manifest:raise ValueError("Frozen data manifest mismatch")
     return manifest,parts
 def main():
     m,p=inspect()

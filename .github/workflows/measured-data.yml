@@ -1,8 +1,8 @@
 name: Measured data intake
 on:
   push:
-    branches: [v2-stage-3-data]
-    paths: [data_pipeline.py, tests/test_data_pipeline.py, .github/workflows/measured-data.yml]
+    branches: [main, v2-stage-3-data]
+    paths: [data_pipeline.py, tests/test_data_pipeline.py, docs/evidence/data-manifest.json, .github/workflows/measured-data.yml]
   workflow_dispatch:
 permissions:
   contents: read

@@ -9,3 +9,5 @@ Selection by complete-day coverage only, not dispatch outcomes: choose the large
 Download bounded at 30 MB for hourly CSV and 2 MB for metadata. Failure is explicit, no synthetic fallback. Full data intake and derived day arrays are stored as CI artifacts. No controller is run in this stage.
 
 The provider regularizes irregular readings and interpolates short sampling intervals before marking larger missing periods; our filter excludes all identifiable household interpolation markers, but cannot prove every minute was directly observed. These are processed measured-input series, not raw unprocessed meter samples. Tiny floating subtraction errors in reconstructed load up to 1e-9 kW are clamped to zero only; no missing energy is filled. The initial intake implementation was corrected on the stage branch before accepting any data or running an evaluation.
+
+Frozen selection: [manifest](evidence/data-manifest.json), original intake run 49308023045. Residential 4: 471 complete UTC days, 235 train, 94 validation, 142 test. Every future intake must match the exact source SHA-256, coverage and partition manifest. Provider interpolation limitations remain explicit.

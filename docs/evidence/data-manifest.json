@@ -1,0 +1,65 @@
+{
+  "source": "https://data.open-power-system-data.org/household_data/2020-04-15/household_data_60min_singleindex.csv",
+  "metadata": "https://data.open-power-system-data.org/household_data/2020-04-15/datapackage.json",
+  "license": "CC-BY-4.0",
+  "sha256": "15956440b27465686eae2abf5895cbc3dab80f934a891bcb2f4f944428e97d60",
+  "metadata_sha256": "93500241f4bb19f84f2668b100f53ec531e0c7dcbfa5d8759425c1375d588670",
+  "bytes": 15654559,
+  "coverage": {
+    "DE_KN_residential3": {
+      "complete_days": 27,
+      "first": "2016-02-29",
+      "last": "2017-07-07",
+      "exclusions": {
+        "missing_or_invalid": 976,
+        "missing_previous_endpoint": 1,
+        "incomplete_day": 1576,
+        "provider_interpolated": 912,
+        "reset_or_negative_load": 1
+      }
+    },
+    "DE_KN_residential4": {
+      "complete_days": 471,
+      "first": "2015-11-27",
+      "last": "2018-02-03",
+      "exclusions": {
+        "missing_or_invalid": 755,
+        "missing_previous_endpoint": 1,
+        "incomplete_day": 1132,
+        "provider_interpolated": 365,
+        "reset_or_negative_load": 15
+      }
+    },
+    "DE_KN_residential6": {
+      "complete_days": 303,
+      "first": "2016-05-14",
+      "last": "2018-04-07",
+      "exclusions": {
+        "missing_or_invalid": 877,
+        "missing_previous_endpoint": 1,
+        "incomplete_day": 1300,
+        "provider_interpolated": 199,
+        "reset_or_negative_load": 302
+      }
+    }
+  },
+  "chosen": "DE_KN_residential4",
+  "selection": "largest number of complete non-interpolated days among residential3/4/6; ties in stated order; 50/20/30 chronological split",
+  "splits": {
+    "train": {
+      "days": 235,
+      "first": "2015-11-27",
+      "last": "2017-05-30"
+    },
+    "validation": {
+      "days": 94,
+      "first": "2017-05-31",
+      "last": "2017-09-01"
+    },
+    "test": {
+      "days": 142,
+      "first": "2017-09-02",
+      "last": "2018-02-03"
+    }
+  }
+}
