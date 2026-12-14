@@ -1,0 +1,24 @@
+{
+  "run": 49327815468,
+  "commit": "16e1c2cf6c0426989a5458ddd52f01781be1ec92",
+  "core_tests": 45,
+  "browser_tests": 8,
+  "strict_repeat": true,
+  "locked_python": true,
+  "locked_browser": true,
+  "sizing_rows": 24,
+  "evidence": [
+    {
+      "path": "docs/evidence/ens.svg",
+      "sha": "cbc79d51edfe24e30802bc38436d68ee29fc4350"
+    },
+    {
+      "path": "docs/evidence/microgrid-annotated.svg",
+      "sha": "d4584ebfcd071cacbebc5ef82df59ca7268a0d65"
+    },
+    {
+      "path": "docs/evidence/sizing-tradeoffs.json",
+      "sha": "20b3b59eb3eb8ed897a61be23341dee2ed13f0c3"
+    }
+  ]
+}
